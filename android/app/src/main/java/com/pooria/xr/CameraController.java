@@ -120,8 +120,8 @@ public final class CameraController {
             outputs.add(imageReader.getSurface());
         }
         try {
-            CaptureRequest.Builder builder = new CaptureRequest.Builder(
-                    android.hardware.camera2.CaptureRequest.TEMPLATE_PREVIEW);
+            // TEMPLATE_PREVIEW template type (value 1).
+            CaptureRequest.Builder builder = new CaptureRequest.Builder(1);
             builder.addTarget(previewSurface);
             if (wantFrames && imageReader != null) {
                 builder.addTarget(imageReader.getSurface());
