@@ -64,9 +64,7 @@ public final class CameraController {
         if (surfaceTexture == null) {
             return;
         }
-        CameraManager manager = (CameraManager) context.getSystemService(Context.SENSOR_SERVICE);
-        // Note: SENSOR_SERVICE is wrong for cameras; use CAMERA_SERVICE below.
-        manager = (CameraManager) context.getSystemService(Context.CAMERA_SERVICE);
+        CameraManager manager = (CameraManager) context.getSystemService(Context.CAMERA_SERVICE);
         try {
             for (String id : manager.getCameraIdList()) {
                 CameraCharacteristics chars = manager.getCameraCharacteristics(id);
@@ -114,15 +112,20 @@ public final class CameraController {
     private void createSession() {
         surfaceTexture.setDefaultBufferSize(1280, 720);
         List<android.view.Surface> outputs = new ArrayList<>();
-        outputs.add(new android.view.Surface(surfaceTexture));
+        android.view.Surface previewSurface = new android.view.Surface(surfaceTexture);
+        outputs.add(previewSurface);
         if (wantFrames) {
             imageReader = ImageReader.newInstance(640, 480, android.graphics.ImageFormat.YUV_420_888, 2);
             imageReader.setOnImageAvailableListener(this::onImageAvailable, cameraHandler);
             outputs.add(imageReader.getSurface());
         }
         try {
-            previewRequest = new CaptureRequest.Builder(CaptureRequest.TEMPLATE_PREVIEW)
-                    .build();
+            CaptureRequest.Builder builder = new CaptureRequest.Builder(CaptureRequest.TEMPLATE_PREVIEW);
+            builder.addTarget(previewSurface);
+            if (wantFrames && imageReader != null) {
+                builder.addTarget(imageReader.getSurface());
+            }
+            previewRequest = builder.build();
             cameraDevice.createCaptureSession(outputs, new CameraCaptureSession.StateCallback() {
                 @Override
                 public void onConfigured(CameraCaptureSession session) {

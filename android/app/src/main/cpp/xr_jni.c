@@ -8,6 +8,7 @@
  * core/ and is unit-tested there.
  */
 #include <jni.h>
+#include <stdlib.h>
 #include <string.h>
 #include "xr_sensor.h"
 #include "xr_marker.h"

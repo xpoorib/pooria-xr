@@ -20,6 +20,8 @@ import javax.microedition.khronos.opengles.GL10;
  * the head stays at the origin in every mode.
  */
 public final class XrRenderer implements GLSurfaceView.Renderer {
+    // GL_OES_EGL_image_external target (not exposed as a GLES20 constant on all SDKs).
+    private static final int GL_TEXTURE_EXTERNAL_OES = 0x8D10;
     private static final String VERTEX_SHADER =
             "attribute vec3 aPos;\n" +
             "attribute vec3 aNormal;\n" +
@@ -122,17 +124,23 @@ public final class XrRenderer implements GLSurfaceView.Renderer {
         planeMesh = buildPlane();
         cylinderMesh = buildCylinder(16);
         quadUV = floatBuffer(new float[]{0.0f, 1.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f});
-        if (cameraSurfaceTexture != null && cameraTextureId == -1) {
-            int[] tex = new int[1];
-            GLES20.glGenTextures(1, tex, 0);
-            cameraTextureId = tex[0];
-            GLES20.glBindTexture(GLES20.GL_TEXTURE_EXTERNAL_OES, cameraTextureId);
-            GLES20.glTexParameteri(GLES20.GL_TEXTURE_EXTERNAL_OES, GLES20.GL_TEXTURE_MIN_FILTER, GLES20.GL_LINEAR);
-            GLES20.glTexParameteri(GLES20.GL_TEXTURE_EXTERNAL_OES, GLES20.GL_TEXTURE_MAG_FILTER, GLES20.GL_LINEAR);
-            GLES20.glTexParameteri(GLES20.GL_TEXTURE_EXTERNAL_OES, GLES20.GL_TEXTURE_WRAP_S, GLES20.GL_CLAMP_TO_EDGE);
-            GLES20.glTexParameteri(GLES20.GL_TEXTURE_EXTERNAL_OES, GLES20.GL_TEXTURE_WRAP_T, GLES20.GL_CLAMP_TO_EDGE);
-            cameraSurfaceTexture.setDefaultBufferSize(1280, 720);
+    }
+
+    /** Creates the OES texture lazily on the GL thread, once the
+     * TextureView's SurfaceTexture is known. Safe to call every frame. */
+    private void ensureCameraTexture() {
+        if (cameraTextureId != -1 || cameraSurfaceTexture == null) {
+            return;
         }
+        int[] tex = new int[1];
+        GLES20.glGenTextures(1, tex, 0);
+        cameraTextureId = tex[0];
+        GLES20.glBindTexture(GL_TEXTURE_EXTERNAL_OES, cameraTextureId);
+        GLES20.glTexParameteri(GL_TEXTURE_EXTERNAL_OES, GLES20.GL_TEXTURE_MIN_FILTER, GLES20.GL_LINEAR);
+        GLES20.glTexParameteri(GL_TEXTURE_EXTERNAL_OES, GLES20.GL_TEXTURE_MAG_FILTER, GLES20.GL_LINEAR);
+        GLES20.glTexParameteri(GL_TEXTURE_EXTERNAL_OES, GLES20.GL_TEXTURE_WRAP_S, GLES20.GL_CLAMP_TO_EDGE);
+        GLES20.glTexParameteri(GL_TEXTURE_EXTERNAL_OES, GLES20.GL_TEXTURE_WRAP_T, GLES20.GL_CLAMP_TO_EDGE);
+        cameraSurfaceTexture.setDefaultBufferSize(1280, 720);
     }
 
     @Override
@@ -150,8 +158,11 @@ public final class XrRenderer implements GLSurfaceView.Renderer {
         } else {
             GLES20.glViewport(0, 0, (int) viewW, (int) viewH);
             GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT | GLES20.GL_DEPTH_BUFFER_BIT);
-            if (cameraEnabled && cameraTextureId != -1 && cameraSurfaceTexture != null) {
-                drawCameraTexture();
+            if (cameraEnabled && cameraSurfaceTexture != null) {
+                ensureCameraTexture();
+                if (cameraTextureId != -1) {
+                    drawCameraTexture();
+                }
             }
             drawEntities(headPose);
         }
@@ -175,7 +186,7 @@ public final class XrRenderer implements GLSurfaceView.Renderer {
         int texLoc = GLES20.glGetUniformLocation(textureProgram, "uTexture");
         GLES20.glUniform1i(texLoc, 0);
         GLES20.glActiveTexture(GLES20.GL_TEXTURE0);
-        GLES20.glBindTexture(GLES20.GL_TEXTURE_EXTERNAL_OES, cameraTextureId);
+        GLES20.glBindTexture(GL_TEXTURE_EXTERNAL_OES, cameraTextureId);
         GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4);
         GLES20.glDisableVertexAttribArray(uvLoc);
         GLES20.glEnable(GLES20.GL_DEPTH_TEST);

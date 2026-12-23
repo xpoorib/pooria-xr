@@ -40,6 +40,7 @@ public final class MainActivity extends android.app.Activity
     private SensorTracker sensorTracker;
     private CameraController cameraController;
     private String mode = "viewer";
+    private boolean modeNeedsCamera = true;
     private boolean cameraPaused;
     private List<Entity> entities;
 
@@ -75,7 +76,7 @@ public final class MainActivity extends android.app.Activity
 
         cameraView = new TextureView(this);
         cameraView.setSurfaceTextureListener(this);
-        cameraView.setVisibility(View.GONE);
+        cameraView.setVisibility(View.INVISIBLE);
         root.addView(cameraView);
 
         glView = new GLSurfaceView(this);
@@ -146,6 +147,7 @@ public final class MainActivity extends android.app.Activity
         renderer.setStereoMode(stereo);
         renderer.setMarkerAnchored(markerAnchored);
         renderer.setMarkerPose(null);
+        modeNeedsCamera = needsCamera;
         renderer.setCameraEnabled(needsCamera && !cameraPaused);
         startCameraIfNeeded(needsCamera);
         statusView.setText("Mode: " + modeName + " (" + entities.size() + " entities)");
@@ -282,7 +284,7 @@ public final class MainActivity extends android.app.Activity
         super.onResume();
         glView.onResume();
         sensorTracker.start();
-        startCameraIfNeeded(true);
+        startCameraIfNeeded(modeNeedsCamera);
     }
 
     @Override
