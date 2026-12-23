@@ -120,8 +120,7 @@ public final class CameraController {
             outputs.add(imageReader.getSurface());
         }
         try {
-            // TEMPLATE_PREVIEW template type (value 1).
-            CaptureRequest.Builder builder = new CaptureRequest.Builder(1);
+            CaptureRequest.Builder builder = new CaptureRequest.Builder();
             builder.addTarget(previewSurface);
             if (wantFrames && imageReader != null) {
                 builder.addTarget(imageReader.getSurface());
