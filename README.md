@@ -61,9 +61,12 @@ POR_BIN=./third_party/pooria-language/por por run examples/marker-ar/main.por
 
 MVP: ARCore-independent marker + orientation AR, split-screen mobile
 VR, and the POORIA logic layer — all tested (`make test`). The Android
-host is built and verified in CI; on-device behaviour awaits a device
-run. ARCore/OpenXR/ARKit bindings and visual-inertial SLAM are
-documented milestones, not features. See [docs/STATUS.md](docs/STATUS.md).
+debug APK is built and verified in CI (aapt badging + native libs for
+arm64-v8a, armeabi-v7a, x86_64) and uploaded as a workflow artifact;
+it has **not** been tested on a physical device, so Android 15 /
+Realme C75 compatibility is not claimed until a device run. ARCore/
+OpenXR/ARKit bindings and visual-inertial SLAM are documented
+milestones, not features. See [docs/STATUS.md](docs/STATUS.md).
 
 ## License
 

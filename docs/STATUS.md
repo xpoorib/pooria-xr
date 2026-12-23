@@ -23,11 +23,16 @@ this repository (see `make test`).
 
 ## Built but not device-verified here
 
-- **Android host** (`android/`): Gradle/CMake/Java + JNI. Compiles
-  in CI (`.github/workflows/ci.yml` android-build job) and produces
-  a debug APK artifact. No physical device was available in the
-  development sandbox, so on-device camera/sensor behaviour is
-  verified by CI compilation only — not by a device run.
+- **Android host** (`android/`): Gradle/CMake/Java + JNI. **CI-verified
+  build** (run 51290297067, commit `3309d62`): all three jobs green —
+  core C tests, POORIA modules + examples, and the Android debug APK
+  job, whose in-run verification passed `aapt dump badging` and
+  confirmed `libpooriaxr.so` for arm64-v8a, armeabi-v7a, and x86_64
+  plus all five scene assets. The debug APK was uploaded as the
+  `pooria-xr-debug-<sha>` artifact (86,109 bytes). **Not tested on a
+  physical device** — no Realme C75 (or any handset) was available,
+  so camera/sensor/GL behaviour on Android 15 is unverified until a
+  device run happens. Compatibility is not claimed.
 
 ## Not implemented (by design)
 
