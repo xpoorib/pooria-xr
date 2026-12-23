@@ -120,7 +120,9 @@ public final class CameraController {
             outputs.add(imageReader.getSurface());
         }
         try {
-            CaptureRequest.Builder builder = new CaptureRequest.Builder();
+            // TEMPLATE_PREVIEW (value 1); createCaptureRequest avoids the
+            // Builder constructor, which the SDK stub keeps package-private.
+            CaptureRequest.Builder builder = cameraDevice.createCaptureRequest(1);
             builder.addTarget(previewSurface);
             if (wantFrames && imageReader != null) {
                 builder.addTarget(imageReader.getSurface());
