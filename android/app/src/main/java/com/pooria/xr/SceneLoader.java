@@ -10,7 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Loads a scene JSON file from assets (same format as examples/*/scene.json). */
+/** Loads a scene JSON file from assets (same format as the examples' scene files). */
 public final class SceneLoader {
     private SceneLoader() {
     }
