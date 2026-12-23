@@ -1,0 +1,23 @@
+# Build artifacts
+*.o
+*.a
+core/tests/test_xr_core
+third_party/
+.venv/
+__pycache__/
+*.png
+!docs/assets/*.png
+
+# Android
+/android/.gradle/
+/android/app/build/
+/android/build/
+/android/local.properties
+*.keystore
+*.jks
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/

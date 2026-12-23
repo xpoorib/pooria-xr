@@ -1,0 +1,14 @@
+{
+  "name": "mobile-vr",
+  "backend": "fallback-sensor",
+  "tracking": "3-DOF orientation only (no positional tracking, no SLAM)",
+  "stereo": { "ipd_m": 0.064, "fov_y_deg": 60.0, "near_plane": 0.05, "far_plane": 100.0, "split_vertical": true },
+  "entities": [
+    { "id": 1, "name": "orb-0", "shape": "sphere", "x":  2.0, "y": 0.0, "z": -1.0, "scale": 0.4, "r": 1.0, "g": 0.2, "b": 0.2, "visible": true },
+    { "id": 2, "name": "orb-1", "shape": "sphere", "x":  1.4, "y": 1.4, "z": -1.0, "scale": 0.4, "r": 1.0, "g": 0.6, "b": 0.1, "visible": true },
+    { "id": 3, "name": "orb-2", "shape": "sphere", "x":  0.0, "y": 2.0, "z": -1.0, "scale": 0.4, "r": 0.2, "g": 1.0, "b": 0.2, "visible": true },
+    { "id": 4, "name": "orb-3", "shape": "sphere", "x": -1.4, "y": 1.4, "z": -1.0, "scale": 0.4, "r": 0.2, "g": 0.4, "b": 1.0, "visible": true },
+    { "id": 5, "name": "orb-4", "shape": "sphere", "x": -2.0, "y": 0.0, "z": -1.0, "scale": 0.4, "r": 0.8, "g": 0.2, "b": 1.0, "visible": true },
+    { "id": 6, "name": "orb-5", "shape": "sphere", "x": -1.4, "y": -1.4, "z": -1.0, "scale": 0.4, "r": 1.0, "g": 1.0, "b": 0.2, "visible": true }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "edu-game",
+  "backend": "marker",
+  "tracking": "marker-relative pose while the marker is visible (not SLAM)",
+  "game": { "rounds": 3, "targets": [7, 42, 3], "points_correct": 10, "points_wrong": -3 },
+  "entities": [
+    { "id": 1, "name": "target-ring", "shape": "cylinder", "x": 0.0, "y": 0.0, "z": -1.0, "scale": 0.4, "r": 1.0, "g": 0.85, "b": 0.2, "visible": true }
+  ]
+}

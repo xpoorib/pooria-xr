@@ -1,0 +1,9 @@
+{
+  "name": "marker-ar",
+  "backend": "marker",
+  "tracking": "marker-relative pose while the marker is visible (not SLAM)",
+  "marker": { "id": 42, "size_m": 0.1, "lock_after": 2, "unlock_after": 2 },
+  "entities": [
+    { "id": 1, "name": "marker-cube", "shape": "cube", "x": 0.0, "y": 0.0, "z": -1.0, "scale": 0.3, "r": 1.0, "g": 0.6, "b": 0.1, "visible": false }
+  ]
+}

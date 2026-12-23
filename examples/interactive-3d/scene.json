@@ -1,0 +1,10 @@
+{
+  "name": "interactive-3d",
+  "backend": "fallback-sensor",
+  "tracking": "3-DOF orientation only (no positional tracking, no SLAM)",
+  "entities": [
+    { "id": 1, "name": "red-cube",    "shape": "cube",   "x": -0.5, "y": 0.0,  "z": -2.0, "scale": 0.5, "r": 1.0, "g": 0.2, "b": 0.2, "visible": true },
+    { "id": 2, "name": "blue-ball",   "shape": "sphere", "x":  0.5, "y": 0.0,  "z": -2.0, "scale": 0.6, "r": 0.2, "g": 0.4, "b": 1.0, "visible": true },
+    { "id": 3, "name": "green-table", "shape": "plane",  "x":  0.0, "y": -0.6, "z": -2.5, "scale": 2.0, "r": 0.2, "g": 0.8, "b": 0.2, "visible": true }
+  ]
+}
