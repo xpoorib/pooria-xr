@@ -71,7 +71,13 @@ jobs:
             "ndk;27.2.12479018" "cmake;3.22.1"
       - name: Build debug APK
         run: |
-          cd android && gradle :app:assembleDebug --console=plain
+          set -e
+          if ! (cd android && gradle :app:assembleDebug --console=plain --stacktrace > /tmp/build.log 2>&1); then
+            grep -E "^e: |error:|FAILURE|What went wrong|Could not|Execution failed|Caused by" -A 3 /tmp/build.log | head -n 160 | while IFS= read -r line; do echo "::error::$line"; done || true
+            tail -n 150 /tmp/build.log
+            exit 1
+          fi
+          tail -n 20 /tmp/build.log
       - name: Verify APK contents
         run: |
           set -e
