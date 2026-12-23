@@ -159,8 +159,7 @@ public final class MainActivity extends android.app.Activity
             return;
         }
         if (!cameraController.hasCameraPermission()) {
-            ActivityCompat.requestPermissions(this,
-                    new String[]{Manifest.permission.CAMERA}, REQUEST_CAMERA);
+            requestPermissions(new String[]{Manifest.permission.CAMERA}, REQUEST_CAMERA);
             return;
         }
         if (cameraView.getSurfaceTexture() != null) {

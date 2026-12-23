@@ -359,7 +359,7 @@ public final class XrRenderer implements GLSurfaceView.Renderer {
         final FloatBuffer positions;
         final FloatBuffer normals;
         final int[] indices;
-        final ByteBuffer indexBuffer;
+        final IntBuffer indexBuffer;
 
         Mesh(float[] positions, float[] normals, int[] indices) {
             this.positions = floatBuffer(positions);
