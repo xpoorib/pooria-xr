@@ -44,7 +44,7 @@ public final class MainActivity extends android.app.Activity
     private boolean cameraPaused;
     private List<Entity> entities;
 
-    // Edu game state (mirrors examples/edu-game/main.por).
+    // Edu game state (mirrors examples/edu-game/main.pooria).
     private int eduScore;
     private int eduRound = 1;
     private final int[] eduTargets = {7, 42, 3};

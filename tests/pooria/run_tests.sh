@@ -20,12 +20,12 @@ echo "Using por: $POR"
 "$POR" version
 
 fail=0
-for f in modules/*.por; do
+for f in modules/*.pooria; do
   echo "check $f"
   "$POR" check "$f" || fail=1
 done
 
-for t in tests/pooria/test_*.por examples/*/main.por; do
+for t in tests/pooria/test_*.pooria examples/*/main.pooria; do
   echo "run $t"
   if ! out="$("$POR" run "$t" 2>&1)"; then
     echo "$out"
@@ -34,7 +34,7 @@ for t in tests/pooria/test_*.por examples/*/main.por; do
   fi
   echo "$out" | tail -n 3
   case "$t" in
-    tests/pooria/test_*.por)
+    tests/pooria/test_*.pooria)
       if ! echo "$out" | grep -q '^ALL OK$'; then
         echo "MISSING 'ALL OK' in $t"
         fail=1

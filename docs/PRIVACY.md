@@ -25,7 +25,7 @@ revocable.
 
 ## What leaves the device
 
-Nothing in the MVP. Multiplayer sync (`modules/Sync.por`,
+Nothing in the MVP. Multiplayer sync (`modules/Sync.pooria`,
 `core/xr_sync.c`) moves pose packets over a transport the developer
 chooses; those packets contain entity poses and timestamps only —
 no images, no device identifiers.

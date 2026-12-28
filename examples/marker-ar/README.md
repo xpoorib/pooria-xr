@@ -7,7 +7,7 @@ the frame — that is the honest limit of marker AR.
 ## Run (desktop simulation)
 
 ```sh
-por run examples/marker-ar/main.por
+por run examples/marker-ar/main.pooria
 ```
 
 ## On Android

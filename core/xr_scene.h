@@ -1,6 +1,6 @@
 /* xr_scene.h — small entity registry shared by host and tests.
  * Entities are value types (pose, scale, visibility, shape id). The
- * host renders them; POORIA scene logic mirrors this in modules/Scene.por.
+ * host renders them; POORIA scene logic mirrors this in modules/Scene.pooria.
  */
 #ifndef XR_SCENE_H
 #define XR_SCENE_H

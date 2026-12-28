@@ -9,7 +9,7 @@ choice**. The MVP ships no server.
   magic, sequence, session id, entity id, position, rotation,
   scale, timestamp, CRC-16. Corrupt packets fail the CRC check and
   are dropped.
-- **POORIA layer** (`modules/Sync.por`): the same rules as JSON Maps
+- **POORIA layer** (`modules/Sync.pooria`): the same rules as JSON Maps
   for game logic and tests.
 
 ## Ordering rules

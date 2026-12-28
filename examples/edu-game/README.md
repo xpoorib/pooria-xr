@@ -7,7 +7,7 @@ player holds that printed marker in front of the camera. Correct:
 ## Run (desktop simulation)
 
 ```sh
-por run examples/edu-game/main.por
+por run examples/edu-game/main.pooria
 ```
 
 The simulation scripts the frames, so the scoring rules are verified

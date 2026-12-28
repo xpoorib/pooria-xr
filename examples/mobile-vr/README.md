@@ -7,7 +7,7 @@ walking around does not move the scene.
 ## Run (desktop simulation)
 
 ```sh
-por run examples/mobile-vr/main.por
+por run examples/mobile-vr/main.pooria
 ```
 
 ## On Android

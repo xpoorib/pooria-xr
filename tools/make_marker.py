@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate a POORIA XR marker PNG for a given 24-bit id.
 
-The pattern matches core/xr_marker.c and modules/Marker.por exactly:
+The pattern matches core/xr_marker.c and modules/Marker.pooria exactly:
 a black square border around a 5x5 bit grid. Bits 0..23 encode the id
 (row-major, top-left first); bit 24 is an even-parity bit. White = 1,
 black = 0.

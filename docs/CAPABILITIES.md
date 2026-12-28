@@ -2,7 +2,7 @@
 
 At startup the Android host probes real device APIs and passes the
 result to `xr_capability_select` (`core/xr_capability.c`) /
-`Capability.select` (`modules/Capability.por`). The selection is made
+`Capability.select` (`modules/Capability.pooria`). The selection is made
 only from reported facts:
 
 | Probe | Source |

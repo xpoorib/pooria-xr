@@ -7,7 +7,7 @@ interaction); the hit test is `Scene.raycast` / `core/xr_scene.c`.
 ## Run (desktop simulation)
 
 ```sh
-por run examples/interactive-3d/main.por
+por run examples/interactive-3d/main.pooria
 ```
 
 ## On Android

@@ -6,7 +6,7 @@ room-scale, and no guardian. Do not walk around while using it.
 
 ## How it works
 
-- `VR.stereo_frame` (`modules/VR.por`) / `xr_stereo_frame`
+- `VR.stereo_frame` (`modules/VR.pooria`) / `xr_stereo_frame`
   (`core/xr_vr.c`) shift the head pose by ±IPD/2 (default 64 mm)
   along the head's right vector and split the screen into two
   viewports: left/right halves in landscape, top/bottom in portrait.

@@ -7,7 +7,7 @@ the scene is anchored to a fixed origin and only rotates with the head.
 ## Run (desktop simulation)
 
 ```sh
-por run examples/viewer/main.por
+por run examples/viewer/main.pooria
 ```
 
 ## On Android

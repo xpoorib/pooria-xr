@@ -5,7 +5,7 @@
  * name says otherwise. All functions are pure except where noted.
  *
  * This is the shared math layer used by the Android host (via JNI) and by
- * the POORIA modules (re-implemented in .por and cross-checked against the
+ * the POORIA modules (re-implemented in .pooria and cross-checked against the
  * C tests). It deliberately has no rendering, camera, or OS dependencies.
  */
 #ifndef XR_MATH_H

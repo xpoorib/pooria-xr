@@ -44,7 +44,7 @@ cd android && gradle :app:assembleDebug   # needs Android SDK/NDK
 Run an example without any device:
 
 ```sh
-POR_BIN=./third_party/pooria-language/por por run examples/marker-ar/main.por
+POR_BIN=./third_party/pooria-language/por por run examples/marker-ar/main.pooria
 ```
 
 ## Documentation

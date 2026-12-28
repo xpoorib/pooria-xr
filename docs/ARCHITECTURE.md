@@ -3,7 +3,7 @@
 ```
 ┌────────────────────────── developer machine / CI ──────────────────────────┐
 │  por (pooria-language @ pinned commit)                                     │
-│    └─ compiles modules/*.por and examples/*/main.por (tested headlessly)   │
+│    └─ compiles modules/*.pooria and examples/*/main.pooria (tested headlessly)   │
 │  core/ (C11, no dependencies) ── math · sensors · rays · markers ·        │
 │    capability · stereo · sync · scene · backend vtable                     │
 └──────────────────────────────────────┬─────────────────────────────────────┘
@@ -20,7 +20,7 @@
 
 ## Layers
 
-1. **POORIA logic (`modules/*.por`)** — vectors/quaternions/poses
+1. **POORIA logic (`modules/*.pooria`)** — vectors/quaternions/poses
    (`XR`), orientation-only sensor helpers (`Sensor`), marker id decode
    and lock state machine (`Marker`), ray casting (`Ray`), stereo math
    (`VR`), sync packets (`Sync`), entity registry (`Scene`), backend
@@ -44,7 +44,7 @@
 - **pooria-game** — the raylib/Box2D desktop framework shares the
   `native`-declaration pattern and module embedding approach. XR modules
   can be embedded into a game runtime the same way `pooria-game` embeds
-  `modules/*.por`; doing so is documented, not yet shipped.
+  `modules/*.pooria`; doing so is documented, not yet shipped.
 - **pooria-mobile** — Android APK builds use the same SDK/NDK pins
   (API 35, NDK 27.2.12479018). XR uses a native host rather than the
   per-event file protocol because XR needs a live camera/sensor loop.

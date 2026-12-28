@@ -4,7 +4,7 @@
 
 XR fetches the pinned compiler via `scripts/fetch-pooria.py`
 (commit `b52ee819d0db11346a1edef8ec707cb721896152`, override with
-`POORIA_SRC` / `POORIA_REF`). `modules/*.por` use only stock
+`POORIA_SRC` / `POORIA_REF`). `modules/*.pooria` use only stock
 modules (`Math`, `JSON`, `Collections`, `Conversion`) plus relative
 `use` imports, so they compile with the unmodified `por` binary —
 verified by `tests/pooria/run_tests.sh` on every CI run.
@@ -16,7 +16,7 @@ operators. The modules are written around all three.
 
 ## pooria-game
 
-`pooria-game` embeds `.por` modules next to the standard library
+`pooria-game` embeds `.pooria` modules next to the standard library
 with upstream's `tools/embed.py`, using `native` declarations for
 host functions. XR modules can be embedded the same way into a game
 runtime; the shared pattern is deliberate. The Android host uses
