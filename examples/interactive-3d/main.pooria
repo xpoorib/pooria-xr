@@ -3,7 +3,7 @@
 # Tap selects the object under the tap (raycast from the head pose),
 # dragging moves it left/right, pinch scales it. The simulation scripts
 # three taps and one drag so the interaction logic is testable headless:
-#   por run examples/interactive-3d/main.por
+#   por run examples/interactive-3d/main.pooria
 # On Android: choose Interactive 3D and tap / drag / pinch on objects.
 
 use Conversion.

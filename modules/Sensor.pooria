@@ -1,4 +1,4 @@
-# Sensor.por — orientation-only sensor helpers (3-DOF, no position).
+# Sensor.pooria — orientation-only sensor helpers (3-DOF, no position).
 #
 # These helpers work on raw accelerometer / gyroscope samples. They
 # deliberately do NOT integrate position: double-integrating a phone

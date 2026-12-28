@@ -1,4 +1,4 @@
-# Marker.por — printed-marker logic for ARCore-independent marker AR.
+# Marker.pooria — printed-marker logic for ARCore-independent marker AR.
 #
 # Marker format (identical to core/xr_marker.c): black border + 5x5 bit
 # grid. Bits 0..23 encode a 24-bit id; bit 24 is an even-parity bit.

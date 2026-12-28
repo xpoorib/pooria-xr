@@ -2,7 +2,7 @@
 #
 # Split-screen stereo: each head pose produces left/right eye poses and
 # viewports. The Android host renders both eyes side by side (landscape)
-# into one OpenGL surface. Run:  por run examples/mobile-vr/main.por
+# into one OpenGL surface. Run:  por run examples/mobile-vr/main.pooria
 
 use "../../modules/XR".
 use "../../modules/VR".

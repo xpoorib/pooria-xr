@@ -3,7 +3,7 @@
 # Desktop simulation: a scripted frame sequence feeds decoded marker
 # ids (as the host's C detector would produce) into the Marker state
 # machine. The cube anchors to marker 42 once locked; losing the marker
-# hides it again. Print, then run:  por run examples/marker-ar/main.por
+# hides it again. Print, then run:  por run examples/marker-ar/main.pooria
 # On Android: choose Marker AR and hold the printed marker in frame.
 
 use "../../modules/XR".
@@ -27,7 +27,7 @@ for frame in frames do
   end
 end
 
-# Estimated pose from corner samples (affine estimate, see Marker.por).
+# Estimated pose from corner samples (affine estimate, see Marker.pooria).
 let corners as List[Vec3] be [Vec3 { x: 60.0, y: 40.0, z: 0.0 }, Vec3 { x: 100.0, y: 40.0, z: 0.0 }, Vec3 { x: 100.0, y: 80.0, z: 0.0 }, Vec3 { x: 60.0, y: 80.0, z: 0.0 }].
 let pose as Pose be Marker.pose_from_corners(corners, 100.0, 80.0, 60.0, 0.1).
 set entities to Scene.set_pose(entities, 1, pose).

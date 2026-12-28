@@ -1,4 +1,4 @@
-# Scene.por — entity registry for POORIA XR scenes (mirrors core/xr_scene.c).
+# Scene.pooria — entity registry for POORIA XR scenes (mirrors core/xr_scene.c).
 # Entities are Maps (id, name, shape, x, y, z, scale, r, g, b, visible)
 # so scenes stay JSON-serialisable and match the Android host's scene
 # files. Shape is one of "cube", "sphere", "plane", "cylinder".

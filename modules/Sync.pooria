@@ -1,4 +1,4 @@
-# Sync.por — multiplayer pose synchronisation at the POORIA layer.
+# Sync.pooria — multiplayer pose synchronisation at the POORIA layer.
 #
 # Packets are plain Maps (JSON-serialisable via JSON.stringify). The
 # Android host uses the fixed binary packet in core/xr_sync.c on the

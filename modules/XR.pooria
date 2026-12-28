@@ -1,4 +1,4 @@
-# XR.por — POORIA XR core math: vectors, quaternions, poses.
+# XR.pooria — POORIA XR core math: vectors, quaternions, poses.
 #
 # Pure POORIA, no native calls. The same math exists in core/xr_math.c
 # (used by the Android host); the two implementations are cross-checked

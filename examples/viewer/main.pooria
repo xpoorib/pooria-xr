@@ -2,7 +2,7 @@
 #
 # Desktop simulation of the Android viewer: a head pose sequence drives
 # a scene of primitives placed in front of the camera. Tap cycles the
-# selected object. Run:  por run examples/viewer/main.por
+# selected object. Run:  por run examples/viewer/main.pooria
 # The Android host renders the same scene from examples/viewer/scene.json.
 
 use JSON.

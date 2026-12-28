@@ -1,4 +1,4 @@
-# Capability.por — runtime capability detection (mirrors core/xr_capability.c).
+# Capability.pooria — runtime capability detection (mirrors core/xr_capability.c).
 # The host fills the probe from real APIs; this module only decides.
 # It never upgrades a backend beyond what the probe reported.
 

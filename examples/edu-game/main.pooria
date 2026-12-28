@@ -4,7 +4,7 @@
 # holds a marker in front of the camera and the game checks the decoded
 # id. Correct: +10. Wrong marker: -3. No marker: neutral. Three rounds.
 # All rules are pure POORIA so they run (and are tested) headlessly:
-#   por run examples/edu-game/main.por
+#   por run examples/edu-game/main.pooria
 # On Android: choose Edu Game and hold markers in frame.
 
 use "../../modules/Marker".

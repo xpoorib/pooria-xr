@@ -1,4 +1,4 @@
-# Ray.por — ray casting against primitives (world space).
+# Ray.pooria — ray casting against primitives (world space).
 # Mirrors core/xr_ray.c. Rays are origin + normalised direction.
 # Triangles are double-sided (no backface culling).
 

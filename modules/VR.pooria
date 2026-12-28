@@ -1,4 +1,4 @@
-# VR.por — stereo / split-screen mobile VR math (mirrors core/xr_vr.c).
+# VR.pooria — stereo / split-screen mobile VR math (mirrors core/xr_vr.c).
 # Symmetric frustums, eyes offset in world space by IPD/2. No positional
 # tracking: the head pose comes from orientation sensors only.
 
