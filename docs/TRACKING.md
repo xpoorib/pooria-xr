@@ -37,13 +37,16 @@ The ARCore-independent fallback uses a camera and motion sensors
 |---|---|---|
 | `fallback-sensor` | 3-DOF orientation | always (sensors present) |
 | `marker` | marker-relative pose while visible | camera + sensors |
-| `arcore` | 6-DOF SLAM | `com.google.ar.core` installed |
-| `openxr` | 6-DOF (runtime-dependent) | OpenXR runtime present |
+| `arcore` | 6-DOF SLAM, certified devices only | `com.google.ar.core` installed **and** device certified; uncertified = orientation claim only, 6-DOF unverified |
+| `openxr` | runtime-dependent: 6-DOF only with a positional reference space and position-valid poses, otherwise orientation only | OpenXR runtime present **and** `openxr_positional` probed from a real session (mock-validated only so far) |
 
 `core/xr_capability.c` selects a backend only from what the host probe
-actually reported. ARCore / OpenXR / ARKit bindings are stubs that fail
-loudly (`init()` returns 0) until a real SDK is linked behind the
-`XrBackend` vtable — see [OPENXR.md](OPENXR.md) and
+actually reported. ARCore / ARKit bindings are stubs that fail loudly
+(`init()` returns 0). The OpenXR backend (`core/xr_openxr.c`) is real
+code behind the vtable, but it has been validated against a mock
+loader only — never against a real runtime or HMD in this repository —
+so OpenXR positional claims remain runtime-dependent and unverified
+on hardware. See [OPENXR.md](OPENXR.md) and
 [ARCORE_ARKIT.md](ARCORE_ARKIT.md).
 
 ## Visual-inertial tracking

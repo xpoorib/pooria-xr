@@ -1,5 +1,7 @@
 # Builds libpooriaxr.so: the portable POORIA XR core (../../../core)
-# plus the JNI bridge. No ARCore, OpenXR, or third-party SDKs.
+# plus the JNI bridge. No ARCore/OpenXR SDK is linked: the core's
+# OpenXR backend dlopen()s a loader at runtime if a host asks for
+# it, but the Android host does not instantiate it yet (docs/OPENXR.md).
 cmake_minimum_required(VERSION 3.22.1)
 project(pooria_xr_android C)
 

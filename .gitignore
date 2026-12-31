@@ -2,6 +2,9 @@
 *.o
 *.a
 core/tests/test_xr_core
+core/tests/test_xr_openxr_mock
+core/tests/test_xr_device_openxr
+core/tests/mock_openxr_loader.so
 third_party/
 .venv/
 __pycache__/

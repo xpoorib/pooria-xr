@@ -19,6 +19,12 @@ jobs:
         run: make core
       - name: ASan/UBSan
         run: make test-asan
+      # The OpenXR device test binary is compile-checked by `make core`
+      # above but deliberately NOT run here: CI has no OpenXR runtime or
+      # HMD. The mock-loader backend test (in `make core`) is the CI
+      # validation; device validation is opt-in (docs/OPENXR.md).
+      - name: OpenXR device test (compile only, never run in CI)
+        run: make -C core tests/test_xr_device_openxr
 
   pooria:
     name: POORIA modules + examples

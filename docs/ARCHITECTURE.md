@@ -4,8 +4,9 @@
 ┌────────────────────────── developer machine / CI ──────────────────────────┐
 │  por (pooria-language @ pinned commit)                                     │
 │    └─ compiles modules/*.pooria and examples/*/main.pooria (tested headlessly)   │
-│  core/ (C11, no dependencies) ── math · sensors · rays · markers ·        │
-│    capability · stereo · sync · scene · backend vtable                     │
+│  core/ (C11) ── math · sensors · rays · markers · capability · stereo ·    │
+│    sync · scene · backend vtable · OpenXR backend (dlopen loader,           │
+│    vendored Khronos headers; mock-validated, not device-validated)          │
 └──────────────────────────────────────┬─────────────────────────────────────┘
                                        │  libpooriaxr.so (NDK/CMake)
 ┌──────────────────────────────────────▼─────────────────────────────────────┐
@@ -30,7 +31,11 @@
 2. **Portable core (`core/*.c`)** — the same math in C11, plus the
    pieces POORIA cannot do well: sensor fusion, homography pose, quad
    detection in grayscale frames, binary sync packets, and the backend
-   vtable. No OS, camera, or GPU dependencies; unit-tested on the host.
+   vtable. No camera/GPU dependencies; the one OS touchpoint is the
+   OpenXR backend's `dlopen` of a runtime loader (graphics binding is
+   host-supplied). Unit-tested on the host, including against a
+   deterministic mock OpenXR loader; real-device OpenXR validation is
+   a separate opt-in test (see [OPENXR.md](OPENXR.md)).
 
 3. **Android host (`android/`)** — owns the camera, sensors, and GL
    rendering. JNI exposes only two operations (fusion update, marker

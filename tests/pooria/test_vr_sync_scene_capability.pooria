@@ -70,15 +70,20 @@ check(len(entities) == 1, "remove entity").
 let probe as Probe be Probe {
   has_camera: true, has_accelerometer: true, has_gyroscope: true, has_rotation_vector: true,
   has_magnetometer: false, arcore_installed: false, arcore_certified: false,
-  openxr_runtime: false, stereo_display: true, has_gps: false
+  openxr_runtime: false, openxr_positional: false, stereo_display: true, has_gps: false
 }.
 let sel as Selection be Capability.select(probe).
 check(sel.backend == "marker" and not sel.can_do_6dof and sel.can_do_orientation, "marker selection").
 set probe.arcore_installed to true.
 let sel2 as Selection be Capability.select(probe).
-check(sel2.backend == "arcore" and sel2.can_do_6dof, "arcore selection").
+check(sel2.backend == "arcore" and not sel2.can_do_6dof and sel2.can_do_orientation, "arcore uncertified: no 6-DOF claim").
+set probe.arcore_certified to true.
+check(Capability.select(probe).can_do_6dof, "arcore certified 6-DOF").
 set probe.openxr_runtime to true.
 check(Capability.select(probe).backend == "openxr", "openxr priority").
+check(not Capability.select(probe).can_do_6dof, "openxr without positional probe: orientation only").
+set probe.openxr_positional to true.
+check(Capability.select(probe).can_do_6dof, "openxr positional probe: 6-DOF").
 check(Capability.tracking_claim("fallback-sensor") == "3-DOF orientation only (no positional tracking, no SLAM)", "honest claim").
 
 if failures == 0 then

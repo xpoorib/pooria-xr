@@ -7,9 +7,11 @@ reports them. The shipped stubs fail loudly at `init()`.
 ## ARCore (Android)
 
 - Detection: `PackageManager` lookup for `com.google.ar.core` plus a
-  Play Services for AR availability check. Certification status is
-  reported but does not block selection — uncertified devices may run
-  ARCore in limited mode.
+  Play Services for AR availability check. Certification status gates
+  the 6-DOF claim (`xr_capability_select`): certified devices may
+  claim 6-DOF; uncertified devices are selected but reported as
+  orientation-only until tracking is verified — uncertified devices
+  may run ARCore in limited mode, but that is unverified here.
 - Intended integration: `ArSession` + `ArSceneView` (or a raw
   `ArSession` feeding the existing renderer through the JNI vtable).
   Session configuration: `PlaneFindingMode.HORIZONTAL_PLANES` +
