@@ -1,12 +1,13 @@
-/* xr_backend.h — backend interface (vtable) and the shipped fallback.
+/* xr_backend.h — backend interface (vtable), fallback and stubs.
  *
- * The fallback backend is the only one with a full implementation in
- * this repository: it reports orientation from injected sensor samples
- * and a fixed origin. ARCore / OpenXR / ARKit backends are declared
- * here and implemented as explicit UNSUPPORTED stubs in their own files,
- * so a build can never silently pretend to have SLAM it does not have.
- * Real ARCore/OpenXR bindings belong behind the same vtable when the
- * native SDKs are linked (docs/OPENXR.md, docs/ARCORE_ARKIT.md).
+ * The fallback backend reports orientation from injected sensor samples
+ * and a fixed origin. The OpenXR backend (xr_openxr.h) is a real
+ * implementation behind this same vtable, loaded dynamically from an
+ * OpenXR loader at runtime; it is validated against a deterministic
+ * mock loader in CI and has NOT been validated on hardware yet (see
+ * docs/OPENXR.md). ARCore / ARKit remain explicit UNSUPPORTED stubs
+ * below, so a build can never silently pretend to have SLAM it does
+ * not have.
  */
 #ifndef XR_BACKEND_H
 #define XR_BACKEND_H

@@ -16,6 +16,10 @@ typedef struct {
     int arcore_installed;      /* com.google.ar.core present AND Play Services for AR ok */
     int arcore_certified;      /* device appears on Google's ARCore supported list */
     int openxr_runtime;        /* an OpenXR runtime was found (loader probe) */
+    int openxr_positional;     /* runtime reports a positional reference space
+                                  (LOCAL_FLOOR/LOCAL/STAGE) AND position-valid
+                                  poses; set only from an actual session probe
+                                  (xr_openxr_is_positional), never assumed */
     int stereo_display;        /* split-screen VR possible (any phone: yes) */
     int has_gps;               /* for location-aware scenes only; not tracking */
 } XrDeviceProbe;
@@ -24,7 +28,8 @@ typedef enum {
     XR_BACKEND_FALLBACK_SENSOR = 0, /* camera + orientation only: 3-DOF */
     XR_BACKEND_MARKER,              /* printed-marker pose while visible */
     XR_BACKEND_ARCORE,               /* only when arcore_installed */
-    XR_BACKEND_OPENXR               /* only when openxr_runtime */
+    XR_BACKEND_OPENXR,              /* only when openxr_runtime */
+    XR_BACKEND_ARKIT                /* iOS; stub until an Apple host exists */
 } XrBackendKind;
 
 typedef struct {

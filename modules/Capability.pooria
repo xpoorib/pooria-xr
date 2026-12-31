@@ -11,6 +11,7 @@ type Probe {
   arcore_installed as Bool,
   arcore_certified as Bool,
   openxr_runtime as Bool,
+  openxr_positional as Bool,
   stereo_display as Bool,
   has_gps as Bool
 }
@@ -26,20 +27,31 @@ type Selection {
 
 function select(probe as Probe) as Selection
   if probe.openxr_runtime then
+    if probe.openxr_positional then
+      return Selection {
+        backend: "openxr", can_do_6dof: true, can_do_positional: true,
+        can_do_orientation: true, uses_camera: false,
+        reason: "OpenXR runtime detected with a positional reference space"
+      }.
+    end
     return Selection {
-      backend: "openxr", can_do_6dof: true, can_do_positional: true,
+      backend: "openxr", can_do_6dof: false, can_do_positional: false,
       can_do_orientation: true, uses_camera: false,
-      reason: "OpenXR runtime detected; using OpenXR as the primary backend"
+      reason: "OpenXR runtime detected but no positional reference space reported; orientation only until position-valid poses are observed"
     }.
   end
   if probe.arcore_installed then
-    let reason as Text be "ARCore installed on a certified device".
-    if not probe.arcore_certified then
-      set reason to "ARCore installed (device not on the certified list; ARCore may still run in limited mode)".
+    if probe.arcore_certified then
+      return Selection {
+        backend: "arcore", can_do_6dof: true, can_do_positional: true,
+        can_do_orientation: true, uses_camera: true,
+        reason: "ARCore installed on a certified device"
+      }.
     end
     return Selection {
-      backend: "arcore", can_do_6dof: true, can_do_positional: true,
-      can_do_orientation: true, uses_camera: true, reason: reason
+      backend: "arcore", can_do_6dof: false, can_do_positional: false,
+      can_do_orientation: true, uses_camera: true,
+      reason: "ARCore installed but device is not on the certified list; 6-DOF not claimed until tracking is verified"
     }.
   end
   if probe.has_camera and (probe.has_accelerometer or probe.has_gyroscope or probe.has_rotation_vector) then
@@ -65,10 +77,13 @@ end
 
 function tracking_claim(backend as Text) as Text
   if backend == "arcore" then
-    return "6-DOF positional + orientation (ARCore SLAM)".
+    return "ARCore: 6-DOF SLAM on certified devices; limited mode is unverified otherwise".
   end
   if backend == "openxr" then
-    return "6-DOF positional + orientation (OpenXR runtime)".
+    return "OpenXR: 6-DOF only with a positional reference space; otherwise orientation only (runtime-dependent)".
+  end
+  if backend == "arkit" then
+    return "ARKit: not implemented (no iOS host yet)".
   end
   if backend == "marker" then
     return "marker-relative pose while the marker is visible (not SLAM)".

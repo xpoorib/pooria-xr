@@ -197,9 +197,21 @@ static void test_capability(void) {
     CHECK(s.kind == XR_BACKEND_MARKER && !s.can_do_6dof && s.can_do_orientation);
     p.arcore_installed = 1; p.arcore_certified = 0;
     s = xr_capability_select(&p);
-    CHECK(s.kind == XR_BACKEND_ARCORE && s.can_do_6dof);
-    p.openxr_runtime = 1;
-    CHECK(xr_capability_select(&p).kind == XR_BACKEND_OPENXR);
+    /* Installed but uncertified: backend selected, 6-DOF NOT claimed. */
+    CHECK(s.kind == XR_BACKEND_ARCORE && !s.can_do_6dof && s.can_do_orientation);
+    p.arcore_certified = 1;
+    s = xr_capability_select(&p);
+    CHECK(s.kind == XR_BACKEND_ARCORE && s.can_do_6dof && s.can_do_positional);
+    p.openxr_runtime = 1; p.openxr_positional = 0;
+    s = xr_capability_select(&p);
+    /* Runtime present but no positional space reported: orientation only. */
+    CHECK(s.kind == XR_BACKEND_OPENXR && !s.can_do_6dof && s.can_do_orientation);
+    p.openxr_positional = 1;
+    s = xr_capability_select(&p);
+    CHECK(s.kind == XR_BACKEND_OPENXR && s.can_do_6dof && s.can_do_positional);
+    CHECK(strcmp(xr_backend_name(XR_BACKEND_ARKIT), "arkit") == 0);
+    CHECK(strstr(xr_backend_tracking_claim(XR_BACKEND_OPENXR), "runtime-dependent") != NULL);
+    CHECK(strstr(xr_backend_tracking_claim(XR_BACKEND_ARCORE), "certified") != NULL);
     memset(&p, 0, sizeof(p));
     s = xr_capability_select(&p);
     CHECK(s.kind == XR_BACKEND_FALLBACK_SENSOR && !s.can_do_orientation);
@@ -262,9 +274,28 @@ static void test_backend(void) {
     CHECK(b.is_tracking(&b));
     CHECK(NEAR_Q(b.pose(&b).rot, xr_quat_identity(), 1e-6f));
     CHECK(NEAR_V(b.pose(&b).pos, xr_vec3(0, 0, 0), 1e-6f));
+    /* Two fallback instances own independent state (no shared static). */
+    XrBackend other = xr_backend_fallback_create();
+    CHECK(other.init(&other));
+    xr_backend_fallback_feed_rotation_vector(&b, 0, 0.70710678f, 0, 0.70710678f);
+    CHECK(!NEAR_Q(b.pose(&b).rot, xr_quat_identity(), 1e-3f));
+    CHECK(!other.is_tracking(&other));
+    CHECK(NEAR_Q(other.pose(&other).rot, xr_quat_identity(), 1e-6f));
+    /* Shutdown frees state; pose stays safe; re-init works. */
+    CHECK(b.shutdown(&b));
+    CHECK(NEAR_Q(b.pose(&b).rot, xr_quat_identity(), 1e-6f));
+    CHECK(b.init(&b));
+    CHECK(b.shutdown(&b));
+    CHECK(other.shutdown(&other));
     XrBackend stub = xr_backend_arcore_stub_create();
     CHECK(!stub.init(&stub)); /* SDK not linked: must fail loudly */
     CHECK(!stub.is_tracking(&stub));
+    XrBackend oxr_stub = xr_backend_openxr_stub_create();
+    CHECK(oxr_stub.kind == XR_BACKEND_OPENXR);
+    CHECK(!oxr_stub.init(&oxr_stub)); /* stub path: use xr_openxr_create for the real backend */
+    XrBackend arkit = xr_backend_arkit_stub_create();
+    CHECK(arkit.kind == XR_BACKEND_ARKIT); /* regression: was FALLBACK_SENSOR */
+    CHECK(!arkit.init(&arkit));
 }
 
 int main(void) {
